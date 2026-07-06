@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Billing System</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Input Section -->
+        <div class="form-side">
+            <h2>Water Billing System</h2>
+            
+            <form id="billForm">
+                <div class="form-group">
+                    <label for="custName">Customer Name</label>
+                    <input type="text" id="custName" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="consumption">Water Consumption (m³)</label>
+                    <input type="number" id="consumption" min="0" step="0.01" required placeholder="Enter Cubic Meters (m³)">
+                </div>
+
+                <div class="form-group">
+                    <label for="custType">Customer Type</label>
+                    <select id="custType">
+                        <option value="Regular">Regular</option>
+                        <option value="Senior Citizen">Senior Citizen</option>
+                        <option value="Solo Parent">Solo Parent</option>
+                    </select>
+                </div>
+
+                <button type="submit">Generate My Bill</button>
+
+                <div class="line"></div>
+                
+                <div class="row">
+                    <span class="label">Transaction Count:</span>
+                    <span class="value" id="TransactionCount"></span>
+                </div>
+
+            </form>
+        </div>
+
+        <!-- Receipt -->
+        <div class="receipt-side">
+            <div class="placeholder" id="noDataText">
+                No Receipt generated yet.
+            </div>
+
+            <div class="receipt" id="billReceipt">
+                <div class="receipt-title">BILLING STATEMENT</div>
+                
+                <div class="row">
+                    <span class="label">Name:</span>
+                    <span class="value" id="resName"></span>
+                </div>
+                <div class="row">
+                    <span class="label">Type:</span>
+                    <span class="value" id="resType"></span>
+                </div>
+                <div class="row">
+                    <span class="label">Usage:</span>
+                    <span class="value" id="resUsage"></span>
+                </div>
+                <div class="row">
+                    <span class="label">Rate:</span>
+                    <span class="value" id="resRate"></span>
+                </div>
+                
+                <div class="line"></div>
+                
+                <div class="row">
+                    <span class="label">Amount:</span>
+                    <span class="value" id="resAmount"></span>
+                </div>
+                <div class="row">
+                    <span class="label">Discount:</span>
+                    <span class="value" id="resDiscount" style="color: #b91c1c;"></span>
+                </div>
+                
+                <div class="total-row">
+                    <span>Total Bill:</span>
+                    <span class="total-price" id="resTotal"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
